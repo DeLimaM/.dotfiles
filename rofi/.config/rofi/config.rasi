@@ -1,0 +1,133 @@
+configuration {
+  show-icons: true;
+  icon-theme: "Mint-Y-Purple";
+}
+
+/******************************************************************************
+ * ROFI Color theme — Catppuccin Mocha
+ * Adapted from original Rasi theme
+ ******************************************************************************/
+
+* {
+  /* Catppuccin Mocha palette */
+  base:     #1e1e2eff;
+  surface1: #45475aff;
+  overlay0: #6c7086ff;
+  text:     #cdd6f4ff;
+  mauve:    #cba6f7ff;
+  teal:     #94e2d5ff;
+  red:      #f38ba8ff;
+
+  background:     @base;
+  background-alt: @surface1;
+  foreground:     @text;
+  primary:        @mauve;
+  secondary:      @teal;
+  alert:          @red;
+  disabled:       @overlay0;
+}
+
+window {
+  background-color: @background;
+  border-color:     @primary;
+  border:           1;
+  padding:          10;
+  width:            30%;
+  height:           25%;
+  border-radius:    12px;
+}
+
+mainbox {
+  border:  0;
+  padding: 0;
+}
+
+message {
+  border:       1px 0px 0px;
+  border-color: @primary;
+  padding:      1px;
+}
+
+textbox {
+  text-color: @primary;
+}
+
+listview {
+  fixed-height: 0;
+  border:       2px 0px 0px;
+  border-color: @background-alt;
+  spacing:      2px;
+  scrollbar:    false;
+  padding:      2px 0px 0px;
+}
+
+element {
+  border:  0;
+  padding: 1px;
+  border-radius: 6px;
+}
+
+element-text {
+  background-color: inherit;
+  text-color:       inherit;
+}
+
+element.normal.normal {
+  background-color: @background;
+  text-color:       @foreground;
+}
+
+element.normal.urgent {
+  background-color: @background;
+  text-color:       @alert;
+}
+
+element.selected.normal {
+  background-color: @primary;
+  text-color:       @background;
+}
+
+element.selected.urgent {
+  background-color: @alert;
+  text-color:       @foreground;
+}
+
+element.alternate.normal {
+  background-color: @background;
+  text-color:       @foreground;
+}
+
+element.alternate.urgent {
+  background-color: @background;
+  text-color:       @alert;
+}
+
+scrollbar {
+  width:        4px;
+  border:       0;
+  handle-width: 8px;
+  padding:      0;
+}
+
+mode-switcher {
+  border:       2px dash 0px 0px;
+  border-color: @primary;
+}
+
+inputbar {
+  spacing:    0;
+  text-color: @primary;
+  padding:    1px;
+  children:   [ entry, case-indicator ];
+  border-radius: 6px;
+}
+
+case-indicator {
+  spacing:    0;
+  text-color: @foreground;
+}
+
+entry {
+  spacing:    0;
+  text-color: @foreground;
+}

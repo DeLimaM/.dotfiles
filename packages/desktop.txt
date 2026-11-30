@@ -2,3 +2,6 @@
 kitty
 xclip
 fontconfig
+# Launched by the Cinnamon keybindings (cinnamon/dconf.ini)
+rofi
+flameshot

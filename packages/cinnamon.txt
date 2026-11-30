@@ -1,0 +1,9 @@
+# Installed when Cinnamon is present (desktop profile).
+# Build the GTK/Cinnamon theme
+sassc
+# Apply cinnamon/dconf.ini
+dconf-cli
+# Themes referenced by cinnamon/dconf.ini (Linux Mint packages)
+mint-y-icons
+mint-cursor-themes
+fonts-ubuntu
