@@ -1,0 +1,12 @@
+[user]
+	name = Martin De Lima
+	email = martin.delimaa@gmail.com
+[init]
+	defaultBranch = main
+[pull]
+	rebase = false
+[core]
+	autocrlf = input
+# Machine-specific overrides (not tracked).
+[include]
+	path = ~/.gitconfig.local

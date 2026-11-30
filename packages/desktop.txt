@@ -1,0 +1,4 @@
+# Installed on machines with a graphical session.
+kitty
+xclip
+fontconfig

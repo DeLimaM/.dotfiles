@@ -1,0 +1,20 @@
+# Installed on every machine (Debian package names).
+zsh
+git
+curl
+wget
+ca-certificates
+stow
+unzip
+vim
+tmux
+htop
+btop
+fzf
+ripgrep
+fd-find
+bat
+eza
+jq
+tree
+ncdu

@@ -1,0 +1,30 @@
+name: ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  shellcheck:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - run: shellcheck install.sh tests/*.sh
+
+  install:
+    needs: shellcheck
+    runs-on: ${{ matrix.runner }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          # Linux Mint 22 is based on Ubuntu 24.04.
+          - { runner: ubuntu-24.04, image: "ubuntu:24.04", profile: desktop, state: fresh }
+          - { runner: ubuntu-24.04, image: "ubuntu:24.04", profile: desktop, state: existing }
+          - { runner: ubuntu-24.04, image: "ubuntu:24.04", profile: headless, state: fresh }
+          - { runner: ubuntu-24.04, image: "debian:13", profile: headless, state: fresh }
+          # Raspberry Pi OS (Debian 13, arm64).
+          - { runner: ubuntu-24.04-arm, image: "debian:13", profile: headless, state: existing }
+    steps:
+      - uses: actions/checkout@v4
+      - run: tests/run.sh "${{ matrix.image }}" "${{ matrix.profile }}" "${{ matrix.state }}"
