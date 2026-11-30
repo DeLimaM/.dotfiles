@@ -95,7 +95,7 @@ New file to track: put it in the matching package (same path as under `$HOME`), 
 ## Tests
 
 ```sh
-shellcheck install.sh tests/*.sh
+shellcheck -x install.sh cinnamon/*.sh tests/*.sh
 tests/run.sh ubuntu:24.04 desktop          # includes Cinnamon (stub command + dbus-run-session)
 tests/run.sh debian:13 headless existing   # machine already set up by hand
 DOCKER_RUN_ARGS="--dns 1.1.1.1" tests/run.sh   # extra `docker run` options

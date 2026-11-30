@@ -9,7 +9,7 @@ jobs:
     runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@v4
-      - run: shellcheck install.sh tests/*.sh
+      - run: shellcheck -x install.sh cinnamon/*.sh tests/*.sh
 
   install:
     needs: shellcheck
