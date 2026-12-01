@@ -161,7 +161,10 @@ link_package() {
             log "backed up ~/$rel to $BACKUP_DIR"
         fi
     done < <(find "$REPO_DIR/$pkg" \( -type f -o -type l \) -print0)
-    stow --no-folding --restow -d "$REPO_DIR" -t "$HOME" "$pkg"
+    # No --restow: its unstow pass makes stow 2.3.1 (Ubuntu 24.04, Mint 22)
+    # print "BUG in find_stowed_path" for every absolute symlink in $HOME.
+    # Links already in place are left as they are.
+    stow --no-folding -d "$REPO_DIR" -t "$HOME" "$pkg"
     log "linked package: $pkg"
 }
 

@@ -47,6 +47,11 @@ chown -R "$USER_NAME:" "$REPO"
 # A pre-existing file that the install must back up, not overwrite.
 echo '# pre-existing zshrc' > "$USER_HOME/.zshrc"
 chown "$USER_NAME:" "$USER_HOME/.zshrc"
+# An absolute symlink in $HOME, as Steam creates (~/.steampid): stow 2.3.1
+# reports a "BUG in find_stowed_path" for it when unstowing.
+as_user mkdir -p "$USER_HOME/.steam"
+as_user touch "$USER_HOME/.steam/steam.pid"
+as_user ln -s "$USER_HOME/.steam/steam.pid" "$USER_HOME/.steampid"
 
 if [[ $STATE == existing ]]; then
     as_user git clone -q --depth 1 https://github.com/ohmyzsh/ohmyzsh.git "$USER_HOME/.oh-my-zsh"
@@ -61,7 +66,12 @@ if [[ $STATE == existing ]]; then
 fi
 
 # --- First run ---------------------------------------------------------------
-as_user_bus "$REPO/install.sh" "--$PROFILE"
+first=$(as_user_bus "$REPO/install.sh" "--$PROFILE" 2>&1) || { printf '%s\n' "$first"; exit 1; }
+printf '%s\n' "$first"
+check "no stow warning about absolute symlinks in \$HOME" \
+    bash -c "! grep -q 'BUG in' <<<\"\$1\"" _ "$first"
+check "unrelated absolute symlink left alone" \
+    test "$(readlink "$USER_HOME/.steampid")" = "$USER_HOME/.steam/steam.pid"
 
 backed_up() { grep -rqs "$2" "$USER_HOME"/.dotfiles-backup/*/"$1"; }
 links_to() { [[ $(readlink -f "$USER_HOME/$1") == "$REPO/$2" ]]; }
@@ -140,7 +150,7 @@ fi
 second=$(as_user_bus "$REPO/install.sh" "--$PROFILE" 2>&1)
 printf '%s\n' "$second" | sed 's/^/  2nd run | /'
 check "second run succeeds without backups or installs" \
-    bash -c "! grep -qE 'backed up|installing|checking out|login shell: /|building|file\\(s\\) updated|key\\(s\\) changed|^==> linked ~' <<<\"\$1\"" _ "$second"
+    bash -c "! grep -qE 'backed up|installing|checking out|login shell: /|building|file\\(s\\) updated|key\\(s\\) changed|^==> linked ~|BUG in' <<<\"\$1\"" _ "$second"
 check "only one backup directory" \
     bash -c "[[ \$(ls -d $USER_HOME/.dotfiles-backup/*/ | wc -l) -eq 1 ]]"
 

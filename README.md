@@ -91,6 +91,7 @@ dot pull && ~/.dotfiles/install.sh   # update another machine
 ```
 
 New file to track: put it in the matching package (same path as under `$HOME`), then re-run `install.sh`.
+File to stop tracking: remove it from the package and delete its link in `$HOME` (`install.sh` only adds links).
 
 ## Tests
 
